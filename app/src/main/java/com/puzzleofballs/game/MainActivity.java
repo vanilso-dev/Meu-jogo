@@ -1,4 +1,4 @@
-package com.vanzx.puzzleofballs;
+package com.puzzleofballs.game;
 
 import android.app.Activity;
 import android.os.Bundle;
