@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:theme="@android:style/Theme.Black.NoTitleBar"
+        android:theme="@style/AppTheme"
         android:label="PUZZLE OF BALLS"
         android:allowBackup="false">
         <activity
