@@ -101,7 +101,7 @@ footer button::after{content:attr(data-c);position:absolute;top:calc(100% + 6px)
 @keyframes tampa{to{transform:translateY(-22px) scaleY(.45)}}
 #moedona{opacity:0;animation:moedona .8s .8s cubic-bezier(.2,1.4,.4,1) forwards}
 @keyframes moedona{from{opacity:0;transform:translateY(120px)}to{opacity:1;transform:none}}
-#musica{flex:0 0 auto;padding:10px 12px}
+#musica{display:none;padding:10px 12px}
 #musica.off{opacity:.45;text-decoration:line-through}
 header h1{font-size:25px}
 [data-b=caveira] .ball,#loja .ball.caveira{border-radius:0;background:radial-gradient(circle at 35% 25%,#fff9,#fff0 30%),radial-gradient(circle,var(--c) 45%,color-mix(in srgb,var(--c),#000 30%));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 0C4 0 0 4 0 9c0 3 1.5 4.5 4 5.5V19q0 1 1 1h2v-3h1v3h4v-3h1v3h2q1 0 1-1v-4.5c2.5-1 4-2.5 4-5.5 0-5-4-9-10-9zM6 7a2.6 2.6 0 1 0 .01 0zM14 7a2.6 2.6 0 1 0 .01 0zM10 11.5l-1.6 3h3.2z'/%3E%3C/svg%3E") center/100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 0C4 0 0 4 0 9c0 3 1.5 4.5 4 5.5V19q0 1 1 1h2v-3h1v3h4v-3h1v3h2q1 0 1-1v-4.5c2.5-1 4-2.5 4-5.5 0-5-4-9-10-9zM6 7a2.6 2.6 0 1 0 .01 0zM14 7a2.6 2.6 0 1 0 .01 0zM10 11.5l-1.6 3h3.2z'/%3E%3C/svg%3E") center/100% no-repeat}
@@ -416,6 +416,7 @@ $('recusar').onclick=seguir;
 $('pegar').onclick=()=>anuncio(()=>{conta.moedas+=60;salvar();seguir();sons.vitoria()});
 const musica=()=>{
   if(document.hidden||!som||!mus||!ac||ac.state!=='running')return;
+  if($('intro')||$('menu').style.display==='none'||$('loja').style.display==='block')return;
   const m=MEL[passo%32],base=BAIXO[(passo>>3)%4];
   if(m)nota(m,.6,0,'sine',0,.12);
   if(passo%2===0)nota(base*[1,1.5,2,1.5][(passo>>1)%4],.45,0,'triangle',0,.045);
@@ -440,7 +441,6 @@ const ligarAudio=()=>{try{
   if(ac.state==='running')return;
   ac.resume();
   const f=ac.createBufferSource();f.buffer=ac.createBuffer(1,1,22050);f.connect(ac.destination);f.start(0);
-  if(som&&mus)nota(523,.18,0,'triangle',0,.045);
 }catch(e){}};
 ['pointerdown','pointerup','touchstart','touchend','click','keydown'].forEach(e=>addEventListener(e,ligarAudio,true));
 
