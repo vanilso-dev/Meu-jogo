@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.gp.overdrive'
+    namespace 'com.puzzleofballs.game'
     compileSdk 35
 
     defaultConfig {
-        applicationId 'com.gp.overdrive'
+        applicationId 'com.puzzleofballs.game'
         minSdk 23
         targetSdk 35
         versionCode 1
